@@ -1,7 +1,8 @@
 # UWS Briefly: hourly run
 
 This repo powers the Instagram account @uws_briefly: short, factual summaries of Upper West Side
-news from West Side Rag, I Love the Upper West Side and The West Sider, with credit to each source.
+news from West Side Rag, I Love the Upper West Side, The West Sider and Gothamist, with credit to
+each source.
 
 Each new story becomes its own post: one image card, published soon after the article appears.
 The run fires hourly from 6 am to 7 pm New York time and is off overnight.
@@ -16,7 +17,11 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
 3. Merge stories that cover the same event into one item that links to every source covering it.
    If a story was already posted from another source (check `links.json`), do not post it again:
    just add the new source's link to that entry. The West Sider publishes one long weekly issue:
-   pull at most 3 news items from it that the other two sources have not covered in the past week.
+   pull at most 3 news items from it that the other sources have not covered in the past week.
+   Gothamist covers the whole city, so `new_stories.py` lists only its stories that mention the
+   neighborhood (`citywide_source`). Post one only if the Upper West Side is what the story is
+   about (it happened here, or it is about a place or building here); drop and mark passing
+   mentions, citywide stories and its "Early Addition" link roundups.
    At most 4 posts per run, most important first; leave the rest unmarked for the next hour.
 4. Write three parts per story: a headline, the details and (usually) an aside.
    - Headline: at most about 7 words, plain and factual, naming the place or person and what

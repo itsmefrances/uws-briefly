@@ -1,4 +1,4 @@
-"""Print stories from both feeds that have not been posted yet, as JSON.
+"""Print stories from the source sites that have not been posted yet, as JSON.
 
 Usage: python3 tools/new_stories.py            (list new stories)
        python3 tools/new_stories.py --mark URL [URL ...]   (record URLs as handled)
@@ -12,7 +12,15 @@ FEEDS = {
 }
 # The West Sider is a weekly newsletter with no RSS feed; new issues are found in its sitemap.
 WEST_SIDER_SITEMAP = "https://www.thewestsidernyc.com/sitemap.xml"
+# Gothamist covers the whole city; only stories that mention the neighborhood are listed.
+GOTHAMIST_FEED = "https://gothamist.com/feed"
+UWS = re.compile(
+    r"upper west side|\bUWS\b|riverside park|lincoln center|lincoln square|manhattan valley|"
+    r"morningside heights|west end ave|central park west|museum of natural history|"
+    r"\b(?:w\.|west) (?:5[9]|[6-9]\d|10\d|110)(?:st|nd|rd|th)\b", re.I)
 STATE = Path(__file__).resolve().parent.parent / "posted.json"
+# Gothamist stories already read and found to be about somewhere else (local cache, not committed).
+SKIPPED = Path(__file__).resolve().parent.parent / ".gothamist_skipped.json"
 NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
 
 
@@ -68,10 +76,48 @@ def west_sider(seen):
         }
 
 
+def gothamist(seen):
+    """The feed only has a one-line summary, so each unseen story's page is read once."""
+    skipped = set(json.loads(SKIPPED.read_text())) if SKIPPED.exists() else set()
+    try:
+        for it in ET.fromstring(fetch(GOTHAMIST_FEED)).iter("item"):
+            url = (it.findtext("link") or "").strip()
+            if not url or url in seen or url in skipped:
+                continue
+            title = html.unescape(it.findtext("title") or "")
+            page = fetch(url).decode("utf-8", "replace")
+            body = page[page.find("article-body"):] if "article-body" in page else ""
+            text = strip(" ".join(re.findall(r"<p data-block-key[^>]*>(.*?)</p>", body, flags=re.S)))
+            if not text or not UWS.search(title + " " + text):
+                if text:
+                    skipped.add(url)
+                continue
+            yield {
+                "source": "Gothamist",
+                "title": title,
+                "url": url,
+                "published": it.findtext("pubDate"),
+                "sponsored": False,
+                "citywide_source": True,
+                "text": text[:2500],
+            }
+    finally:
+        SKIPPED.write_text(json.dumps(sorted(skipped), indent=1) + "\n")
+
+
+def safe(source, gen):
+    """One source failing must not hide the others; the failure goes to stderr for the report."""
+    try:
+        yield from gen
+    except Exception as e:
+        print(f"SOURCE FAILED: {source}: {e}", file=sys.stderr)
+
+
 if __name__ == "__main__":
     seen = load()
     if sys.argv[1:2] == ["--mark"]:
         STATE.write_text(json.dumps(sorted(set(seen) | set(sys.argv[2:])), indent=1) + "\n")
     else:
         new = [i for i in items() if i["url"] not in seen] + list(west_sider(seen))
+        new += list(safe("Gothamist", gothamist(seen)))
         print(json.dumps(new, indent=1, ensure_ascii=False))
