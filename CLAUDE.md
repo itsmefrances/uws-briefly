@@ -4,7 +4,8 @@ This repo powers the Instagram account @uws_briefly: short, factual summaries of
 news from West Side Rag, I Love the Upper West Side, The West Sider and Gothamist, with credit to
 each source.
 
-Each new story becomes its own post: one image card, published soon after the article appears.
+Each new story becomes its own post: a two-slide carousel (the card, then a slide of key points
+from every source), published soon after the article appears.
 The run fires hourly from 6 am to 7 pm New York time and is off overnight.
 
 ## Hourly procedure
@@ -50,6 +51,13 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
      "New building", "Landlord", "Crime", "Cop accused", "Subway mess", "Finally", "Neighbors are mad".
      Labels must not assert guilt ("Cop accused", not "Cop gone bad", until a conviction) and must
      not insult a named private person or business beyond what the article reports.
+   - Key points: 3 to 5 short bullets for the second slide, the facts a reader would want after the
+     card, gathered from every source that covered the story (not a summary of one article, and not
+     the whole article). Plain and factual, no aside, no voice. Each bullet is one or two short
+     sentences in your own words; do not repeat the card's details word for word. Only facts the
+     articles state. Where the sources disagree on a fact (a number, a date), leave it out. Fewer
+     good bullets beat five padded ones; if a story has fewer than 3 facts beyond the card, skip
+     the second slide and post the card alone.
 5. Render one card per story:
    `node tools/card.js editions/YYYY-MM-DD/HHMM-<n>.png "Nov 12" "<label>" "<headline>" "<details>" "<aside>" "<source(s)>"`
    (pass `""` as the aside on death, violence, missing-person and victim stories)
@@ -61,6 +69,9 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
    the headline with a period, the details and the aside as one paragraph, a blank line, "Full story: link in bio.", "Reporting by <sources used>.", a blank
    line, `#upperwestside #uws #nyc`. The card and caption credit the sources by name; never put
    the GitHub address in a caption, card or the links page.
+   Then render the key-points slide next to the card:
+   `node tools/points.js editions/YYYY-MM-DD/HHMM-<n>-points.png "Nov 12" "<headline>" "<source(s)>" "<point>" "<point>" ...`
+   and look at it too. If it exits with "points do not fit", cut or shorten a point and render again.
 6. Add each story to the top of `links.json` (`date`, `headline`, `links` as `[source, url]` pairs,
    every source that covered it), run `python3 tools/build_page.py`, and record every URL handled
    in this run (used or dropped) with `python3 tools/new_stories.py --mark URL ...`.
@@ -72,7 +83,10 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
 9. Publish each story with the Buffer connector, one at a time: `create_post` to the Instagram
    channel `uws_briefly` (`get_account` then `list_channels`), `mode: shareNow`,
    `schedulingType: automatic`, `metadata.instagram: {type: "post", shouldShareToFeed: true}`,
-   one image asset (commit-pinned raw URL, alt text = the caption's first paragraph). Wait about a minute
+   two image assets in this order, making it a carousel: the card, then the key-points slide
+   (commit-pinned raw URLs; alt text for the card = the caption's first paragraph, for the
+   key-points slide = "Key points: " and the points joined with spaces). A story with no
+   key-points slide gets the card alone. Wait about a minute
    and check with `get_post`. If `sent`, report the Instagram link.
 10. If Buffer reports `error` with "flagged as potential spam": treat the post as published.
     On Nov 11-12, 2026 Buffer gave this error for seven posts and every one of them appeared on
