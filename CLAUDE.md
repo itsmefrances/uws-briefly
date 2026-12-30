@@ -57,9 +57,13 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
      "Local guide", "Best of".
      Labels must not assert guilt ("Cop accused", not "Cop gone bad", until a conviction) and must
      not insult a named private person or business beyond what the article reports.
-   - Guides and lists: name the places. Give each key point to one place, with its address and the
-     useful detail. Rankings and opinions are the source's, so credit them ("West Side Rag's
-     picks"). If there are more places than fit, say how many the full list has.
+   - Guides and lists: the second slide is a comparison readers can scan, not key points. List each
+     place with its address and mark it on the 2 to 4 things that guide actually measured (WiFi,
+     outlets and laptop rule for work spots; price, quality, value or what to order for food).
+     Never invent a rating or guess a value: use `?` where the guide does not say. Rankings and
+     opinions are the source's, so credit them ("West Side Rag's picks"). Up to 5 places a slide;
+     for 6 to 10 render two slides. For more than 10, show the top 10 and say how many the full
+     list has. If the guide compares nothing, use key points, one per place.
    - Key points: 3 to 5 short bullets for the second slide, the facts a reader would want after the
      card, gathered from every source that covered the story (not a summary of one article, and not
      the whole article). Plain and factual, no aside, no voice. Each bullet is one or two short
@@ -81,6 +85,11 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
    Then render the key-points slide next to the card:
    `node tools/points.js editions/YYYY-MM-DD/HHMM-<n>-points.png "Nov 12" "<headline>" "<source(s)>" "<point>" "<point>" ...`
    and look at it too. If it exits with "points do not fit", cut or shorten a point and render again.
+   For a guide or list, render this slide in place of the key points, under the same file name (a
+   second one is `HHMM-<n>-points2.png`):
+   `node tools/guide.js editions/YYYY-MM-DD/HHMM-<n>-points.png "Nov 12" "<headline>" "<source(s)>" "WiFi|Outlets|Laptop rule" "<place>|<address>|+Yes|~Few|1 hour" ...`
+   Start a value with `+` (good), `~` (mixed) or `-` (bad) to give it a colored mark, only when the
+   guide makes that clear; plain text gets no mark. If it exits with "does not fit", shorten values.
 6. Add each story to the top of `links.json` (`date`, `headline`, `links` as `[source, url]` pairs,
    every source that covered it), run `python3 tools/build_page.py`, and record every URL handled
    in this run (used or dropped) with `python3 tools/new_stories.py --mark URL ...`.
@@ -94,7 +103,8 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
    `schedulingType: automatic`, `metadata.instagram: {type: "post", shouldShareToFeed: true}`,
    two image assets in this order, making it a carousel: the card, then the key-points slide
    (commit-pinned raw URLs; alt text for the card = the caption's first paragraph, for the
-   key-points slide = "Key points: " and the points joined with spaces). A story with no
+   key-points slide = "Key points: " and the points joined with spaces, for a guide slide = each
+   place with its address and values in words). A story with no
    key-points slide gets the card alone. Wait about a minute
    and check with `get_post`. If `sent`, report the Instagram link.
 10. If Buffer reports `error` with "flagged as potential spam": treat the post as published.
