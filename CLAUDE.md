@@ -15,6 +15,11 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
    If the list is empty, stop and reply with one line ("Nothing new."). Do nothing else.
 2. Drop sponsored posts, ads, advice columns, puzzles, cartoons and personal essays. Mark their
    URLs (step 6) so they are not looked at again.
+   - Keep local guides and "best of" lists a reader can use: where to work from a laptop, the best
+     restaurants of the year, and the like. A first-person guide still counts as a guide.
+   - The test for a personal piece is practical value. If it is written to be read as a story
+     ("about my life on the UWS") and gives the reader little to act on, drop it. Do not boil
+     narrative writing down to key points.
 3. Merge stories that cover the same event into one item that links to every source covering it.
    If a story was already posted from another source (check `links.json`), do not post it again:
    just add the new source's link to that entry. The West Sider publishes one long weekly issue:
@@ -48,9 +53,13 @@ The run fires hourly from 6 am to 7 pm New York time and is off overnight.
    - No jokes or asides about deaths, violence, missing people or victims. Just say it straight.
    - Crime: say "charged", "accused" or "indicted" unless there is a conviction or guilty plea.
    - Each story gets a blunt label: "Someone died", "New restaurant", "Closing", "Roaches",
-     "New building", "Landlord", "Crime", "Cop accused", "Subway mess", "Finally", "Neighbors are mad".
+     "New building", "Landlord", "Crime", "Cop accused", "Subway mess", "Finally", "Neighbors are mad",
+     "Local guide", "Best of".
      Labels must not assert guilt ("Cop accused", not "Cop gone bad", until a conviction) and must
      not insult a named private person or business beyond what the article reports.
+   - Guides and lists: name the places. Give each key point to one place, with its address and the
+     useful detail. Rankings and opinions are the source's, so credit them ("West Side Rag's
+     picks"). If there are more places than fit, say how many the full list has.
    - Key points: 3 to 5 short bullets for the second slide, the facts a reader would want after the
      card, gathered from every source that covered the story (not a summary of one article, and not
      the whole article). Plain and factual, no aside, no voice. Each bullet is one or two short

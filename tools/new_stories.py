@@ -46,7 +46,7 @@ def items():
                 "url": (it.findtext("link") or "").strip(),
                 "published": it.findtext("pubDate"),
                 "sponsored": text[:200].lower().find("sponsored") != -1,
-                "text": text[:2500],
+                "text": text[:12000],  # long enough for a whole guide or "best of" list
             }
 
 
