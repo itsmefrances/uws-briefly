@@ -20,6 +20,7 @@ const ICONS = [
   [/finally/, '<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/>'],
   [/mad|angry|protest|neighbor/, '<path d="M3 10v4h3l9 5V5L6 10Z"/><path d="M6 14l1.5 6h3L9 15.5M18 9a4 4 0 0 1 0 6M20.5 6.5a7.5 7.5 0 0 1 0 11"/>'],
   [/died|death|dead/, '<path d="M9 21.5h6V11H9Z"/><path d="M12 11V8.5M12 8.5c-1.6-1.3-1.6-3.3 0-5.5 1.6 2.2 1.6 4.2 0 5.5Z"/>'],
+  [/guide|best of/, '<path d="M12 22c-4.5-5-7.5-8.7-7.5-12.2a7.5 7.5 0 0 1 15 0C19.5 13.3 16.5 17 12 22Z"/><circle cx="12" cy="9.8" r="2.8"/>'],
   [/.*/, '<rect x="3" y="4" width="15" height="16" rx="1.5"/><path d="M18 8h3v10.5a1.5 1.5 0 0 1-3 0M6 8h9M6 11.5h9M6 15h5"/>'],
 ];
 const icon = l => ICONS.find(([re]) => re.test(l.toLowerCase()))[1];
